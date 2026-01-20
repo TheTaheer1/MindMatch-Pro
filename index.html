@@ -1170,8 +1170,6 @@
         }
 
         /* ========================================
-<<<<<<< HEAD
-=======
            MEMORY SCORE DISPLAY
         ======================================== */
         .memory-score-container {
@@ -1250,7 +1248,6 @@
         }
 
         /* ========================================
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
            RESPONSIVE DESIGN
         ======================================== */
         @media (max-width: 768px) {
@@ -1550,8 +1547,8 @@
             .stat-card-label {
                 font-size: 0.85rem;
             }
-<<<<<<< HEAD
-=======
+/* <<<<<<< HEAD */
+/* ======= */
 
             .memory-score-container {
                 padding: 20px 15px;
@@ -1568,7 +1565,7 @@
             .memory-score-breakdown {
                 grid-template-columns: repeat(2, 1fr);
             }
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
+/* >>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version) */
         }
 
         /* Extra small devices (< 360px) */
@@ -1974,10 +1971,7 @@
                 { id: 'hint_master', name: 'No Hints Needed', desc: 'Win without using hints', icon: '🎯', condition: (stats) => stats.noHintWins >= 1 },
             ],
             storageKey: 'memoryGameBestScores',
-<<<<<<< HEAD
-=======
             memoryScoreKey: 'memoryGameBestMemoryScores',
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
             themeKey: 'memoryGameTheme',
             soundKey: 'memoryGameSound',
             playerKey: 'memoryGamePlayer',
@@ -2003,12 +1997,8 @@
             hintsRemaining: 2,
             hintsUsed: 0,
             currentStreak: 0,
-<<<<<<< HEAD
-            soundEnabled: true
-=======
             soundEnabled: true,
             mismatches: 0  // Track wrong pair attempts for Memory Score
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
         };
 
         /* ========================================
@@ -2468,8 +2458,6 @@
                 } catch (error) {
                     console.error('Error saving tutorial flag:', error);
                 }
-<<<<<<< HEAD
-=======
             },
 
             /**
@@ -2515,7 +2503,6 @@
             getBestMemoryScore(difficulty) {
                 const scores = this.getBestMemoryScores();
                 return scores[difficulty] || null;
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
             }
         };
 
@@ -2549,8 +2536,6 @@
                     isFlipped: false,
                     isMatched: false
                 }));
-<<<<<<< HEAD
-=======
             },
 
             /**
@@ -2650,7 +2635,6 @@
                         efficiency: Math.round((movesScore + accuracyScore) / 2)
                     }
                 };
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
             }
         };
 
@@ -3148,11 +3132,7 @@
                 }, 600);
             },
 
-<<<<<<< HEAD
-            renderResult(isWin, isNewRecord = false, newAchievements = []) {
-=======
             renderResult(isWin, isNewRecord = false, newAchievements = [], memoryScore = null, isNewBestScore = false) {
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                 DOM.resultScreen.className = 'screen active result-screen ' + (isWin ? 'win' : 'lose');
                 
                 DOM.resultTitle.textContent = isWin ? '🎉 Congratulations!' : '😔 Game Over';
@@ -3172,8 +3152,6 @@
                     </div>
                 `).join('');
                 
-<<<<<<< HEAD
-=======
                 // Add Memory Score display if available
                 if (memoryScore && isWin) {
                     const bestScore = Storage.getBestMemoryScore(gameState.difficulty);
@@ -3208,7 +3186,6 @@
                     `;
                 }
                 
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                 if (isNewRecord && isWin) {
                     html += `
                         <div style="text-align: center; margin-top: 20px;">
@@ -3361,10 +3338,7 @@
                 gameState.lockBoard = false;
                 gameState.firstFlip = true;
                 gameState.hintsUsed = 0;
-<<<<<<< HEAD
-=======
                 gameState.mismatches = 0; // Reset mismatches for new game
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                 
                 const config = GAME_CONFIG.difficulties[gameState.difficulty];
                 gameState.hintsRemaining = config.hints;
@@ -3473,10 +3447,7 @@
                 UI.animateCard(firstId, 'wrong');
                 UI.animateCard(secondId, 'wrong');
                 Sound.play('mismatch');
-<<<<<<< HEAD
-=======
                 gameState.mismatches++; // Track mismatches for Memory Score
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                 
                 setTimeout(() => {
                     gameState.cards[firstId].isFlipped = false;
@@ -3540,8 +3511,6 @@
                 
                 const isNewRecord = Storage.saveBestScore(gameState.difficulty, score);
                 
-<<<<<<< HEAD
-=======
                 // Calculate Memory Score
                 const memoryScore = Utils.calculateMemoryScore({
                     time: gameState.timer,
@@ -3553,7 +3522,6 @@
                 
                 const isNewBestScore = Storage.saveBestMemoryScore(gameState.difficulty, memoryScore.score);
                 
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                 // Update stats
                 Stats.updateGameStats(true, gameState.moves, gameState.timer, gameState.difficulty);
                 
@@ -3562,11 +3530,7 @@
                 
                 setTimeout(() => {
                     UI.showScreen('result');
-<<<<<<< HEAD
-                    UI.renderResult(true, isNewRecord, newAchievements);
-=======
                     UI.renderResult(true, isNewRecord, newAchievements, memoryScore, isNewBestScore);
->>>>>>> cd9e6aa (Initial commit: MindMatch Pro final version)
                     UI.renderBestScores();
                 }, 800);
             },
